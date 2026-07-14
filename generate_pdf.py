@@ -15,7 +15,7 @@ class CatalogPDF(FPDF):
         self.set_y(8)
         self.set_text_color(255, 176, 0) # Amber yellow
         self.set_font('Helvetica', 'B', 20)
-        self.cell(0, 10, 'HDS COMPRA - TABELA DE VALORES', align='C')
+        self.cell(0, 10, 'DiskPrice - TABELA DE VALORES', align='C')
         self.ln(8)
         
         self.set_text_color(255, 255, 255) # White
@@ -34,7 +34,7 @@ class CatalogPDF(FPDF):
         self.set_y(-15)
         self.set_font('Helvetica', 'I', 8)
         self.set_text_color(128, 128, 128)
-        self.cell(0, 10, f'Pagina {self.page_no()}/{{nb}}  -  Tabela HDS Compra  -  Valores sujeitos a alteracao', align='C')
+        self.cell(0, 10, f'Pagina {self.page_no()}/{{nb}}  -  Tabela DiskPrice  -  Valores sujeitos a alteracao', align='C')
 
 def create_catalog():
     pdf = CatalogPDF()
@@ -135,7 +135,7 @@ def create_catalog():
     # ---------------------------------------------------------
     pdf.set_text_color(10, 25, 47)
     pdf.set_font('Helvetica', 'B', 12)
-    pdf.cell(0, 8, '3. SSDs (SATA 2.5")', align='L')
+    pdf.cell(0, 8, '3. SSDs Satas e SSDs M.2 (NVMe)', align='L')
     pdf.ln(7)
     
     ssd_headers = ['Capacidade', 'Marcas Aceitas', 'Valor Pago (Sem Alerta)']

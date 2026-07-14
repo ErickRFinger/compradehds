@@ -113,7 +113,12 @@ function renderCatalog() {
         let displayType = product.type;
         if (product.type === "HD Desktop") displayType = "HD para Computador";
         if (product.type === "HD Notebook") displayType = "HD para Notebook";
-        if (product.type === "SSD") displayType = "SSD SATA (2.5\")";
+        if (product.type === "SSD") displayType = "SSD SATA ou M.2 (NVMe)";
+
+        // Split brands to render as individual pill badges
+        const brandPills = product.brands.split(',').map(brand => 
+            `<span class="brand-pill">${brand.trim()}</span>`
+        ).join('');
 
         card.innerHTML = `
             <div class="card-header">
@@ -124,7 +129,7 @@ function renderCatalog() {
             </div>
             
             <div class="brands-title">Marcas Aceitas</div>
-            <div class="brands-list">${product.brands}</div>
+            <div class="brands-container">${brandPills}</div>
             
             ${hasAlert ? `
             <div class="alert-toggle-box">
@@ -335,7 +340,7 @@ function sendToWhatsApp(phone, buyerName) {
     
     if (cart.length === 0) {
         // If cart is empty, send a generic request message
-        message = `Olá ${buyerName}! Acessei seu site de compra de HDs/SSDs e gostaria de negociar a venda de algumas peças com você.`;
+        message = `Olá ${buyerName}! Acessei o site da DiskPrice e gostaria de negociar a venda de algumas peças com você.`;
     } else {
         // Build itemized list
         let itemsList = "";
