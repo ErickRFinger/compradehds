@@ -393,51 +393,38 @@ h1, h2, h3, h4 {
     background: var(--accent-amber);
 }
 
-/* Card Image */
-.product-image-wrapper {
-    position: relative;
-    width: 100%;
-    height: 160px;
-    overflow: hidden;
-    border-radius: 12px;
-    margin-bottom: 1.25rem;
-    background-color: var(--bg-tertiary);
-    border: 1px solid var(--border-card);
-}
-
-.product-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform var(--transition-slow);
-}
-
-.product-card:hover .product-img {
-    transform: scale(1.08);
-}
-
 /* Card Header */
 .card-header {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+    gap: 0.25rem;
 }
 
-.capacity-badge {
-    background: rgba(255, 176, 0, 0.1);
-    color: var(--accent-amber);
-    border: 1px solid rgba(255, 176, 0, 0.25);
-    padding: 0.4rem 0.8rem;
-    border-radius: 8px;
+.capacity-text {
     font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.25rem;
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--accent-amber);
+    line-height: 1;
+    text-shadow: 0 0 15px var(--accent-glow);
 }
 
-.hardware-type {
-    font-size: 1.5rem;
-    color: var(--text-muted);
+.hardware-type-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.hardware-type-label i {
+    color: var(--accent-amber);
+    font-size: 0.95rem;
 }
 
 /* Card Body */

@@ -101,25 +101,26 @@ function renderCatalog() {
         const card = document.createElement("div");
         card.className = "product-card";
         
-        // Icon and Image logic based on category
+        // Icon logic based on category
         let categoryIcon = "fa-solid fa-hard-drive";
-        let categoryImg = "images/pc_hdd.png";
         if (activeTab === "notebook-hds") {
             categoryIcon = "fa-solid fa-laptop-medical";
-            categoryImg = "images/nb_hdd.png";
         }
         if (activeTab === "ssds") {
             categoryIcon = "fa-solid fa-microchip";
-            categoryImg = "images/ssd.png";
         }
         
+        let displayType = product.type;
+        if (product.type === "HD Desktop") displayType = "HD para Computador";
+        if (product.type === "HD Notebook") displayType = "HD para Notebook";
+        if (product.type === "SSD") displayType = "SSD SATA (2.5\")";
+
         card.innerHTML = `
-            <div class="product-image-wrapper">
-                <img src="${categoryImg}" alt="${product.type} ${product.capacity}" class="product-img" loading="lazy">
-            </div>
             <div class="card-header">
-                <span class="capacity-badge">${product.capacity}</span>
-                <i class="${categoryIcon} hardware-type"></i>
+                <div class="capacity-text">${product.capacity}</div>
+                <div class="hardware-type-label">
+                    <i class="${categoryIcon}"></i> ${displayType}
+                </div>
             </div>
             
             <div class="brands-title">Marcas Aceitas</div>
