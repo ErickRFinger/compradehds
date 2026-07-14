@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDS Compra - Venda seus HDs e SSDs Usados</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fa-solid fa-hard-drive logo-icon"></i>
+                <span class="logo-text">HDS <span class="logo-accent">COMPRA</span></span>
+            </div>
+            <div class="header-badges">
+                <span class="badge badge-pix"><i class="fa-solid fa-pix"></i> Pagamento via PIX</span>
+                <span class="badge badge-whats"><i class="fa-brands fa-whatsapp"></i> Atendimento Rápido</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="container hero-container">
+            <h1 class="hero-title">Venda Seus <span class="text-gradient">HDs e SSDs</span> Usados</h1>
+            <p class="hero-subtitle">Transforme seu hardware antigo ou com alertas em dinheiro. Consulte nosso catálogo atualizado, adicione os itens à cotação e fale conosco diretamente pelo WhatsApp!</p>
+            
+            <div class="contacts-bar">
+                <p class="contacts-title"><i class="fa-solid fa-comments"></i> Nossos Compradores:</p>
+                <div class="contacts-buttons">
+                    <a href="https://wa.me/5549920014159" target="_blank" class="contact-card btn-erick">
+                        <div class="contact-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="contact-info">
+                            <span class="contact-name">Erick</span>
+                            <span class="contact-phone">(49) 92001-4159</span>
+                        </div>
+                        <i class="fa-brands fa-whatsapp contact-wsp-icon"></i>
+                    </a>
+                    <a href="https://wa.me/5549988334201" target="_blank" class="contact-card btn-daniel">
+                        <div class="contact-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="contact-info">
+                            <span class="contact-name">Daniel</span>
+                            <span class="contact-phone">(49) 98833-4201</span>
+                        </div>
+                        <i class="fa-brands fa-whatsapp contact-wsp-icon"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <main class="main-content">
+        <div class="container main-layout">
+            
+            <!-- Catalog Section -->
+            <section class="catalog-section">
+                <!-- Navigation Tabs -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-tab="pc-hds">
+                        <i class="fa-solid fa-desktop"></i> HDs para PC
+                    </button>
+                    <button class="tab-btn" data-tab="notebook-hds">
+                        <i class="fa-solid fa-laptop"></i> HDs para Notebook
+                    </button>
+                    <button class="tab-btn" data-tab="ssds">
+                        <i class="fa-solid fa-microchip"></i> SSDs
+                    </button>
+                </div>
+
+                <!-- Products Grid Container -->
+                <div id="catalog-grid" class="catalog-grid">
+                    <!-- Dynamic Items will be injected here via JavaScript -->
+                </div>
+            </section>
+
+            <!-- Sticky/Sidebar Quote Calculator -->
+            <aside class="quote-sidebar">
+                <div class="quote-card">
+                    <div class="quote-header">
+                        <h3><i class="fa-solid fa-calculator"></i> Calculadora de Cotação</h3>
+                        <button class="clear-quote-btn" id="clear-quote" title="Limpar tudo">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="quote-body" id="quote-items-container">
+                        <!-- Added items will appear here -->
+                        <div class="empty-quote">
+                            <i class="fa-solid fa-cart-arrow-down empty-icon"></i>
+                            <p>Sua lista está vazia.</p>
+                            <span>Clique em "+ Adicionar" nos itens ao lado para iniciar sua cotação.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="quote-footer">
+                        <div class="quote-total-row">
+                            <span>Total Estimado:</span>
+                            <span class="quote-total-price" id="quote-total">R$ 0,00</span>
+                        </div>
+                        
+                        <div class="quote-actions">
+                            <p class="actions-label">Enviar cotação para:</p>
+                            <div class="wsp-send-buttons">
+                                <button class="btn-wsp-send btn-wsp-erick" id="send-to-erick">
+                                    <i class="fa-brands fa-whatsapp"></i> Falar com Erick
+                                </button>
+                                <button class="btn-wsp-send btn-wsp-daniel" id="send-to-daniel">
+                                    <i class="fa-brands fa-whatsapp"></i> Falar com Daniel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Info/FAQ Section -->
+    <section class="info-section">
+        <div class="container">
+            <h2 class="section-title">Como funciona o estado <span class="text-gradient">"Com Alerta"</span>?</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon-wrapper warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h4>O que é o Alerta?</h4>
+                    <p>HDs que apresentam setores defeituosos (bad sectors), erro de escrita ou temperatura alta em softwares de diagnóstico como o <strong>CrystalDiskInfo</strong> (indicado com a cor amarela/alerta).</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon-wrapper check">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h4>Nós Compramos!</h4>
+                    <p>Diferente de outros lugares, nós compramos HDs que possuem alertas de saúde! O preço é reduzido conforme a tabela, mas você ainda consegue fazer dinheiro com eles.</p>
+                </div>
+
+                <div class="info-card animate-pulse">
+                    <div class="info-icon-wrapper info">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <h4>Exceção Importante</h4>
+                    <p>Para HDs de notebook, compramos todas as marcas com alerta por R$ 5,00 (500GB), R$ 10,00 (1TB) e R$ 15,00 (2TB), <strong>exceto modelos Western Digital Blue (WD Blue)</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fa-solid fa-hard-drive logo-icon"></i>
+                    <span class="logo-text">HDS <span class="logo-accent">COMPRA</span></span>
+                </div>
+                <p>Compramos HDs de Desktop, Notebook e SSDs. Pagamento na hora via PIX.</p>
+            </div>
+            
+            <div class="footer-contacts">
+                <h4>Contatos Rápidos</h4>
+                <p><i class="fa-solid fa-phone"></i> Erick: (49) 92001-4159</p>
+                <p><i class="fa-solid fa-phone"></i> Daniel: (49) 98833-4201</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 HDS Compra. Todos os direitos reservados. Criado com dedicação.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Adding Items -->
+    <div class="toast" id="toast">Item adicionado à cotação!</div>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>
