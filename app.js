@@ -1,23 +1,23 @@
 // ==========================================================================
-// Catalog Data
+// DiskPrice — Buying Catalog & WhatsApp Business Engine (2026)
 // ==========================================================================
 const products = {
     "pc-hds": [
-        { id: "pc-500gb", capacity: "500GB", type: "HD Desktop", brands: "Seagate, Hitachi, Samsung, Western Digital (WD), Toshiba", price: 15, alertPrice: 5 },
-        { id: "pc-1tb", capacity: "1TB", type: "HD Desktop", brands: "Seagate, Hitachi, Western Digital (WD), Toshiba", price: 70, alertPrice: 10 },
-        { id: "pc-2tb", capacity: "2TB", type: "HD Desktop", brands: "Seagate, Hitachi, Western Digital (WD), Toshiba", price: 100, alertPrice: 15 },
-        { id: "pc-3tb", capacity: "3TB", type: "HD Desktop", brands: "Seagate, Hitachi, Western Digital (WD), Toshiba", price: 170, alertPrice: 15 },
-        { id: "pc-4tb", capacity: "4TB", type: "HD Desktop", brands: "Seagate, Hitachi, Western Digital (WD), Toshiba", price: 220, alertPrice: 20 },
-        { id: "pc-6tb", capacity: "6TB", type: "HD Desktop", brands: "Seagate, Hitachi, Western Digital (WD), Toshiba", price: 300, alertPrice: 20 },
-        { id: "pc-8tb", capacity: "8TB", type: "HD Desktop", brands: "Seagate, Hitachi, Western Digital (WD), Toshiba", price: 400, alertPrice: 20 },
-        { id: "pc-10tb", capacity: "10TB", type: "HD Desktop", brands: "Seagate, Hitachi, Western Digital (WD), Toshiba", price: 500, alertPrice: 30 },
-        { id: "pc-12tb", capacity: "12TB", type: "HD Desktop", brands: "Seagate, Hitachi, Western Digital (WD), Toshiba", price: 600, alertPrice: 30 },
-        { id: "pc-16tb", capacity: "16TB", type: "HD Desktop", brands: "Seagate, Hitachi, Western Digital (WD), Toshiba", price: 800, alertPrice: 30 }
+        { id: "pc-500gb", capacity: "500GB", type: "HD Desktop", brands: "Seagate, Hitachi, Samsung, WD, Toshiba", price: 15, alertPrice: 5 },
+        { id: "pc-1tb", capacity: "1TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 70, alertPrice: 10 },
+        { id: "pc-2tb", capacity: "2TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 100, alertPrice: 15 },
+        { id: "pc-3tb", capacity: "3TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 170, alertPrice: 15 },
+        { id: "pc-4tb", capacity: "4TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 220, alertPrice: 20 },
+        { id: "pc-6tb", capacity: "6TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 300, alertPrice: 20 },
+        { id: "pc-8tb", capacity: "8TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 400, alertPrice: 20 },
+        { id: "pc-10tb", capacity: "10TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 500, alertPrice: 30 },
+        { id: "pc-12tb", capacity: "12TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 600, alertPrice: 30 },
+        { id: "pc-16tb", capacity: "16TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 800, alertPrice: 30 }
     ],
     "notebook-hds": [
-        { id: "nb-500gb", capacity: "500GB", type: "HD Notebook", brands: "Todas as marcas - Incluindo Toshiba (Exceto WD Blue para alerta)", price: 15, alertPrice: 5 },
-        { id: "nb-1tb", capacity: "1TB", type: "HD Notebook", brands: "Todas as marcas - Incluindo Toshiba (Exceto WD Blue para alerta)", price: 60, alertPrice: 10 },
-        { id: "nb-2tb", capacity: "2TB", type: "HD Notebook", brands: "Todas as marcas - Incluindo Toshiba (Exceto WD Blue para alerta)", price: 60, alertPrice: 15 }
+        { id: "nb-500gb", capacity: "500GB", type: "HD Notebook", brands: "Todas as marcas (Exceto WD Blue p/ alerta)", price: 15, alertPrice: 5 },
+        { id: "nb-1tb", capacity: "1TB", type: "HD Notebook", brands: "Todas as marcas (Exceto WD Blue p/ alerta)", price: 60, alertPrice: 10 },
+        { id: "nb-2tb", capacity: "2TB", type: "HD Notebook", brands: "Todas as marcas (Exceto WD Blue p/ alerta)", price: 60, alertPrice: 15 }
     ],
     "ssds": [
         { id: "ssd-240gb", capacity: "240GB", type: "SSD", brands: "SanDisk, WD Green, Kingston, ADATA", price: 40 },
@@ -26,288 +26,225 @@ const products = {
     ]
 };
 
-// State Variable
-let cart = [];
-let activeTab = "pc-hds";
-
-// WhatsApp Contact Numbers
+const WHATSAPP_BUSINESS = "5549988475867";
 const WHATSAPP_ERICK = "5549920014159";
 const WHATSAPP_DANIEL = "5549988334201";
 
-// ==========================================================================
-// Initialization & Event Listeners
-// ==========================================================================
+let cart = [];
+let activeTab = "pc-hds";
+
 document.addEventListener("DOMContentLoaded", () => {
-    // Load cart from localStorage
-    const savedCart = localStorage.getItem("hds_cart");
-    if (savedCart) {
-        try {
-            cart = JSON.parse(savedCart);
-        } catch (e) {
-            cart = [];
-        }
+    try {
+        const saved = localStorage.getItem("diskprice_cart_v2");
+        if (saved) cart = JSON.parse(saved);
+    } catch (_) {
+        cart = [];
     }
 
-    // Render elements
     renderCatalog();
     renderCart();
-    setupTabListeners();
-    setupCartListeners();
+    setupEvents();
 });
 
-// Setup Tab Switching
-function setupTabListeners() {
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    tabButtons.forEach(btn => {
-        btn.addEventListener("click", (e) => {
-            const tabId = btn.getAttribute("data-tab");
-            
-            // Toggle active classes
-            tabButtons.forEach(b => b.classList.remove("active"));
+function setupEvents() {
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
-            
-            // Set state and render
-            activeTab = tabId;
+            activeTab = btn.getAttribute("data-tab");
             renderCatalog();
         });
     });
-}
 
-// Setup Cart Button Actions
-function setupCartListeners() {
+    // Mobile Nav
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+        navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+    }
+
+    // Quote Actions
     document.getElementById("clear-quote").addEventListener("click", clearCart);
-    
-    document.getElementById("send-to-erick").addEventListener("click", () => {
-        sendToWhatsApp(WHATSAPP_ERICK, "Erick");
-    });
-    
-    document.getElementById("send-to-daniel").addEventListener("click", () => {
-        sendToWhatsApp(WHATSAPP_DANIEL, "Daniel");
-    });
+    document.getElementById("send-to-business").addEventListener("click", () => sendToWhatsApp(WHATSAPP_BUSINESS, "equipe DiskPrice"));
+    document.getElementById("send-to-erick").addEventListener("click", () => sendToWhatsApp(WHATSAPP_ERICK, "Erick"));
+    document.getElementById("send-to-daniel").addEventListener("click", () => sendToWhatsApp(WHATSAPP_DANIEL, "Daniel"));
+
+    // Mobile Quote Bar scroll to quote card
+    const mqb = document.getElementById("mobile-quote-bar");
+    if (mqb) {
+        mqb.addEventListener("click", () => {
+            document.getElementById("quote-sidebar").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    }
 }
 
-// ==========================================================================
-// Render Catalog Function
-// ==========================================================================
+function formatBRL(val) {
+    return `R$ ${val.toFixed(2).replace(".", ",")}`;
+}
+
 function renderCatalog() {
     const grid = document.getElementById("catalog-grid");
     grid.innerHTML = "";
-    
+
     const items = products[activeTab] || [];
-    
-    items.forEach(product => {
-        const hasAlert = product.alertPrice !== undefined;
-        
+    items.forEach(p => {
+        const hasAlert = p.alertPrice !== undefined;
+        const brandPills = p.brands.split(",").map(b => `<span class="brand-pill">${b.trim()}</span>`).join("");
+
         const card = document.createElement("div");
         card.className = "product-card";
-        
-        // Icon logic based on category
-        let categoryIcon = "fa-solid fa-hard-drive";
-        if (activeTab === "notebook-hds") {
-            categoryIcon = "fa-solid fa-laptop-medical";
-        }
-        if (activeTab === "ssds") {
-            categoryIcon = "fa-solid fa-microchip";
-        }
-        
-        let displayType = product.type;
-        if (product.type === "HD Desktop") displayType = "HD para Computador";
-        if (product.type === "HD Notebook") displayType = "HD para Notebook";
-        if (product.type === "SSD") displayType = "SSD SATA ou M.2 (NVMe)";
-
-        // Split brands to render as individual pill badges
-        const brandPills = product.brands.split(',').map(brand => 
-            `<span class="brand-pill">${brand.trim()}</span>`
-        ).join('');
-
         card.innerHTML = `
-            <div class="card-header">
-                <div class="capacity-text">${product.capacity}</div>
-                <div class="hardware-type-label">
-                    <i class="${categoryIcon}"></i> ${displayType}
+            <div>
+                <div class="card-top">
+                    <div class="capacity-text">${p.capacity}</div>
+                    <span class="type-badge">${p.type}</span>
                 </div>
+                <div class="brands-container">${brandPills}</div>
+                ${hasAlert ? `
+                <div class="alert-toggle-box">
+                    <div>
+                        <span class="toggle-title">Com Alerta?</span>
+                        <span class="toggle-subtitle">Saúde amarela / bad sectors</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-${p.id}" onchange="togglePrice('${p.id}', ${p.price}, ${p.alertPrice})">
+                        <span class="slider"></span>
+                    </label>
+                </div>` : ""}
             </div>
-            
-            <div class="brands-title">Marcas Aceitas</div>
-            <div class="brands-container">${brandPills}</div>
-            
-            ${hasAlert ? `
-            <div class="alert-toggle-box">
-                <div class="toggle-label">
-                    <span class="toggle-title">Com Alerta?</span>
-                    <span class="toggle-subtitle">(Saúde amarela/bad blocks)</span>
+            <div>
+                <div class="price-row">
+                    <span class="price-label">Pagamos</span>
+                    <span class="price-value" id="price-val-${p.id}">${formatBRL(p.price)}</span>
                 </div>
-                <label class="switch">
-                    <input type="checkbox" id="toggle-${product.id}" onchange="togglePrice('${product.id}', ${product.price}, ${product.alertPrice})">
-                    <span class="slider"></span>
-                </label>
+                <button class="btn-add-item" onclick="addToCart('${p.id}')">
+                    <i class="fa-solid fa-plus"></i> Adicionar à Cotação
+                </button>
             </div>
-            ` : ""}
-            
-            <div class="price-container">
-                <div class="price-label">Pagamos</div>
-                <div class="price-value" id="price-val-${product.id}">
-                    R$ ${product.price.toFixed(2).replace(".", ",")}
-                </div>
-            </div>
-            
-            <button class="btn-add-item" onclick="addToCart('${product.id}')">
-                <i class="fa-solid fa-plus"></i> Adicionar
-            </button>
         `;
-        
         grid.appendChild(card);
     });
 }
 
-// ==========================================================================
-// Card Price Toggle Handling (Healthy vs Warning)
-// ==========================================================================
-window.togglePrice = function(productId, standardPrice, alertPrice) {
-    const checkbox = document.getElementById(`toggle-${productId}`);
-    const priceDisplay = document.getElementById(`price-val-${productId}`);
-    
-    if (checkbox.checked) {
-        priceDisplay.innerHTML = `R$ ${alertPrice.toFixed(2).replace(".", ",")}`;
-        priceDisplay.classList.add("alert-active");
+window.togglePrice = function (id, stdPrice, alertPrice) {
+    const cb = document.getElementById(`toggle-${id}`);
+    const el = document.getElementById(`price-val-${id}`);
+    if (cb.checked) {
+        el.textContent = formatBRL(alertPrice);
+        el.classList.add("alert-active");
     } else {
-        priceDisplay.innerHTML = `R$ ${standardPrice.toFixed(2).replace(".", ",")}`;
-        priceDisplay.classList.remove("alert-active");
+        el.textContent = formatBRL(stdPrice);
+        el.classList.remove("alert-active");
     }
-}
+};
 
-// ==========================================================================
-// Cart System Functions
-// ==========================================================================
-window.addToCart = function(productId) {
-    // Find the product in data
-    let productData = null;
-    let foundCategory = null;
-    
-    for (const cat in products) {
-        const match = products[cat].find(p => p.id === productId);
-        if (match) {
-            productData = match;
-            foundCategory = cat;
-            break;
-        }
+window.addToCart = function (productId) {
+    let product = null;
+    for (const key in products) {
+        const found = products[key].find(i => i.id === productId);
+        if (found) { product = found; break; }
     }
-    
-    if (!productData) return;
-    
-    // Check toggle status on UI
-    const checkbox = document.getElementById(`toggle-${productId}`);
-    const isAlert = checkbox ? checkbox.checked : false;
-    
-    // Check for notebook alert WD Blue exception
-    if (isAlert && foundCategory === "notebook-hds") {
-        // Just a friendly tip about WD Blue exclusion, will be shown in the message if they choose
-    }
-    
-    const finalPrice = isAlert ? productData.alertPrice : productData.price;
-    
-    // Check if matching item is in cart
-    const existingIndex = cart.findIndex(item => item.id === productId && item.isAlert === isAlert);
-    
-    if (existingIndex > -1) {
-        cart[existingIndex].qty += 1;
+    if (!product) return;
+
+    const cb = document.getElementById(`toggle-${productId}`);
+    const isAlert = cb ? cb.checked : false;
+    const finalPrice = isAlert ? product.alertPrice : product.price;
+
+    const idx = cart.findIndex(item => item.id === productId && item.isAlert === isAlert);
+    if (idx > -1) {
+        cart[idx].qty += 1;
     } else {
         cart.push({
             id: productId,
-            capacity: productData.capacity,
-            type: productData.type,
-            isAlert: isAlert,
+            capacity: product.capacity,
+            type: product.type,
+            isAlert,
             price: finalPrice,
             qty: 1
         });
     }
-    
-    // Save, Render, Notify
+
     saveCart();
     renderCart();
-    showToast(`${productData.type} ${productData.capacity} adicionado!`);
+    showToast(`${product.type} ${product.capacity} adicionado!`);
 };
 
 function renderCart() {
     const container = document.getElementById("quote-items-container");
-    container.innerHTML = "";
-    
+    const totalEl = document.getElementById("quote-total");
+    const countLabel = document.getElementById("quote-count-label");
+    const mqb = document.getElementById("mobile-quote-bar");
+    const mqbCount = document.getElementById("mqb-count");
+    const mqbTotal = document.getElementById("mqb-total");
+
+    const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+    const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+    countLabel.textContent = `${totalQty} ${totalQty === 1 ? "item selecionado" : "itens selecionados"}`;
+    totalEl.textContent = formatBRL(totalPrice);
+
+    if (mqb) {
+        mqbCount.textContent = `${totalQty} ${totalQty === 1 ? "item" : "itens"}`;
+        mqbTotal.textContent = formatBRL(totalPrice);
+        mqb.classList.toggle("visible", totalQty > 0);
+    }
+
     if (cart.length === 0) {
         container.innerHTML = `
             <div class="empty-quote">
-                <i class="fa-solid fa-cart-arrow-down empty-icon"></i>
-                <p>Sua lista está vazia.</p>
-                <span>Clique em "+ Adicionar" nos itens ao lado para iniciar sua cotação.</span>
+                <i class="fa-solid fa-hard-drive"></i>
+                <p>Sua cotação está vazia</p>
+                <span>Clique em "+ Adicionar à Cotação" nos itens ao lado para calcular quanto você recebe.</span>
             </div>
         `;
-        document.getElementById("quote-total").innerText = "R$ 0,00";
         return;
     }
-    
-    let total = 0;
-    
+
+    container.innerHTML = "";
     cart.forEach((item, idx) => {
-        const itemTotal = item.price * item.qty;
-        total += itemTotal;
-        
-        const cartElement = document.createElement("div");
-        cartElement.className = "cart-item";
-        
-        cartElement.innerHTML = `
-            <div class="cart-item-details">
+        const sub = item.price * item.qty;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+            <div>
                 <span class="cart-item-title">${item.type} ${item.capacity}</span>
-                <span class="cart-item-meta">
-                    ${item.isAlert ? `<span class="alert-indicator"><i class="fa-solid fa-triangle-exclamation"></i> Com Alerta</span>` : '<span><i class="fa-solid fa-check"></i> Saudável</span>'}
+                <span class="cart-item-meta ${item.isAlert ? "is-alert" : ""}">
+                    ${item.isAlert ? '<i class="fa-solid fa-triangle-exclamation"></i> Com Alerta' : '<i class="fa-solid fa-circle-check"></i> Saudável'}
                 </span>
             </div>
-            
-            <div class="cart-item-controls">
-                <div class="quantity-controls">
-                    <button class="btn-qty" onclick="changeQuantity(${idx}, -1)">
-                        <i class="fa-solid fa-minus"></i>
-                    </button>
+            <div class="cart-controls">
+                <div class="qty-box">
+                    <button class="qty-btn" onclick="changeQuantity(${idx}, -1)"><i class="fa-solid fa-minus"></i></button>
                     <span class="qty-val">${item.qty}</span>
-                    <button class="btn-qty" onclick="changeQuantity(${idx}, 1)">
-                        <i class="fa-solid fa-plus"></i>
-                    </button>
+                    <button class="qty-btn" onclick="changeQuantity(${idx}, 1)"><i class="fa-solid fa-plus"></i></button>
                 </div>
-                <span class="cart-item-price">R$ ${itemTotal.toFixed(2).replace(".", ",")}</span>
-                <button class="btn-remove-cart" onclick="removeCartItem(${idx})" title="Remover item">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <span class="cart-price">${formatBRL(sub)}</span>
+                <button class="btn-del" onclick="removeCartItem(${idx})" title="Remover"><i class="fa-solid fa-xmark"></i></button>
             </div>
         `;
-        
-        container.appendChild(cartElement);
+        container.appendChild(row);
     });
-    
-    document.getElementById("quote-total").innerText = `R$ ${total.toFixed(2).replace(".", ",")}`;
 }
 
-window.changeQuantity = function(index, delta) {
-    if (index < 0 || index >= cart.length) return;
-    
-    cart[index].qty += delta;
-    
-    if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-    }
-    
+window.changeQuantity = function (idx, delta) {
+    if (!cart[idx]) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
     saveCart();
     renderCart();
 };
 
-window.removeCartItem = function(index) {
-    if (index < 0 || index >= cart.length) return;
-    cart.splice(index, 1);
+window.removeCartItem = function (idx) {
+    cart.splice(idx, 1);
     saveCart();
     renderCart();
 };
 
 function clearCart() {
     if (cart.length === 0) return;
-    
-    if (confirm("Deseja realmente limpar toda a sua lista de cotação?")) {
+    if (confirm("Limpar todos os itens da sua cotação?")) {
         cart = [];
         saveCart();
         renderCart();
@@ -316,56 +253,41 @@ function clearCart() {
 }
 
 function saveCart() {
-    localStorage.setItem("hds_cart", JSON.stringify(cart));
+    localStorage.setItem("diskprice_cart_v2", JSON.stringify(cart));
 }
 
-// ==========================================================================
-// Toast Notification
-// ==========================================================================
-function showToast(message) {
-    const toast = document.getElementById("toast");
-    toast.innerText = message;
-    toast.classList.add("show");
-    
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2500);
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
 }
 
-// ==========================================================================
-// WhatsApp Messaging Engine
-// ==========================================================================
-function sendToWhatsApp(phone, buyerName) {
-    let message = "";
-    
+function sendToWhatsApp(phone, targetName) {
+    const city = (document.getElementById("client-city")?.value || "").trim();
+    const cityLine = city ? `\n📍 Cidade: *${city}*` : "";
+    let msg = "";
+
     if (cart.length === 0) {
-        // If cart is empty, send a generic request message
-        message = `Olá ${buyerName}! Acessei o site da DiskPrice e gostaria de negociar a venda de algumas peças com você.`;
+        msg = `Olá ${targetName}! Vim pelo site da DiskPrice e quero negociar a venda de HDs/SSDs.${cityLine}`;
     } else {
-        // Build itemized list
-        let itemsList = "";
+        let list = "";
         let total = 0;
-        
         cart.forEach(item => {
-            const itemTotal = item.price * item.qty;
-            total += itemTotal;
-            const conditionStr = item.isAlert ? "Com Alerta" : "Saudável";
-            
-            // Alert warning details if applicable
-            let exceptionDetail = "";
-            if (item.isAlert && item.type === "HD Notebook" && item.capacity !== "240GB") {
-                // Remind client about WD Blue exclusion
-                exceptionDetail = " (Verificar se é WD Blue)";
-            }
-            
-            itemsList += `• ${item.qty}x ${item.type} ${item.capacity} (${conditionStr})${exceptionDetail} — R$ ${item.price.toFixed(2).replace(".", ",")} un. (Subtotal: R$ ${itemTotal.toFixed(2).replace(".", ",")})\n`;
+            const sub = item.price * item.qty;
+            total += sub;
+            const cond = item.isAlert ? "Com Alerta" : "Saudável";
+            const note = (item.isAlert && item.type === "HD Notebook") ? " *(exceto WD Blue)*" : "";
+            list += `• ${item.qty}x ${item.type} ${item.capacity} (${cond})${note} — ${formatBRL(item.price)} un. (Subtotal: ${formatBRL(sub)})\n`;
         });
-        
-        message = `Olá ${buyerName}! Tenho interesse em vender os seguintes itens conforme as cotações do site:\n\n${itemsList}\n*Total Estimado: R$ ${total.toFixed(2).replace(".", ",")}*\n\nPodemos fechar a negociação?`;
+        msg = `Olá ${targetName}! Fiz uma cotação no site da *DiskPrice* e tenho interesse em vender:\n\n${list}\n💰 *Total Estimado: ${formatBRL(total)}*${cityLine}\n\nPodemos combinar a negociação?`;
     }
-    
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodedMessage}`;
-    
-    window.open(whatsappUrl, "_blank");
+
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
 }
+
+window.reserveSSD = function (cap, price) {
+    const msg = `Olá DiskPrice! Vi no site o *SSD ${cap} revisado no CrystalDiskInfo (${formatBRL(price)})* e gostaria de reservar / consultar disponibilidade!`;
+    window.open(`https://wa.me/${WHATSAPP_BUSINESS}?text=${encodeURIComponent(msg)}`, "_blank");
+};
