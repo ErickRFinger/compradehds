@@ -8,6 +8,7 @@ const products = {
         { id: "pc-2tb", capacity: "2TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 100, alertPrice: 15 },
         { id: "pc-3tb", capacity: "3TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 170, alertPrice: 15 },
         { id: "pc-4tb", capacity: "4TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 220, alertPrice: 20 },
+        { id: "pc-5tb", capacity: "5TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 260, alertPrice: 20 },
         { id: "pc-6tb", capacity: "6TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 300, alertPrice: 20 },
         { id: "pc-8tb", capacity: "8TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 400, alertPrice: 20 },
         { id: "pc-10tb", capacity: "10TB", type: "HD Desktop", brands: "Seagate, Hitachi, WD, Toshiba", price: 500, alertPrice: 30 },
